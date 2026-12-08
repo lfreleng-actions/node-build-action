@@ -67,6 +67,10 @@ jobs:
     timeout-minutes: 8
     steps:
       # Perform setup prior to running test(s)
+      # test-node-project v1.0.0 and later need Node.js 24 or later
+      # (engines.node), which Yarn Classic enforces as an error. Steps
+      # that build the fixture's root project set node_version, so they
+      # do not depend on the action's default
       - name: 'Checkout sample project repository'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -79,6 +83,7 @@ jobs:
         uses: $/
         with:
           path_prefix: 'test-node-project/'
+          node_version: '24'
           build_tool: 'npm'
 
       # Perform test build/install with npm
@@ -86,6 +91,7 @@ jobs:
         uses: $/
         with:
           path_prefix: 'test-node-project/'
+          node_version: '24'
           build_tool: 'npm'
           npm_flags: ''
 
@@ -94,6 +100,7 @@ jobs:
         uses: $/
         with:
           path_prefix: 'test-node-project/'
+          node_version: '24'
           build_tool: 'npm'
           scripts: 'build'
 
@@ -102,6 +109,7 @@ jobs:
         uses: $/
         with:
           path_prefix: 'test-node-project/'
+          node_version: '24'
           build_tool: 'npm'
           scripts: 'test,build'
 
@@ -110,6 +118,7 @@ jobs:
         uses: $/
         with:
           path_prefix: 'test-node-project/'
+          node_version: '24'
           build_tool: 'npm'
           scripts: 'test build'
 
@@ -118,6 +127,7 @@ jobs:
         uses: $/
         with:
           path_prefix: 'test-node-project/'
+          node_version: '24'
           build_tool: 'npm'
           scripts: |
             test
@@ -128,6 +138,7 @@ jobs:
         uses: $/
         with:
           path_prefix: 'test-node-project/'
+          node_version: '24'
           build_tool: 'yarn'
 
       # Perform test build/install with yarn
@@ -135,6 +146,7 @@ jobs:
         uses: $/
         with:
           path_prefix: 'test-node-project/'
+          node_version: '24'
           build_tool: 'yarn'
           yarn_flags: ''
 
@@ -143,6 +155,7 @@ jobs:
         uses: $/
         with:
           path_prefix: 'test-node-project/'
+          node_version: '24'
           build_tool: 'yarn'
           scripts: 'build'
 
@@ -196,6 +209,7 @@ jobs:
         uses: $/
         with:
           path_prefix: 'test-node-project/'
+          node_version: '24'
           build_tool: 'npm'
           install_mode: 'frozen'
 
@@ -231,6 +245,7 @@ jobs:
         uses: $/
         with:
           path_prefix: 'test-node-project/'
+          node_version: '24'
           build_tool: 'npm'
           install_mode: 'frozen'
           npm_flags: '--no-package-lock'
@@ -262,6 +277,7 @@ jobs:
         uses: $/
         with:
           path_prefix: 'test-node-project/'
+          node_version: '24'
           build_tool: 'npm'
           install_mode: 'bogus'
 
@@ -342,6 +358,7 @@ jobs:
         uses: $/
         with:
           path_prefix: 'test-node-project/'
+          node_version: '24'
           build_tool: 'npm'
           scripts: 'build,nonexistent-script'
           exit_on_fail: 'false'
@@ -351,6 +368,7 @@ jobs:
         uses: $/
         with:
           path_prefix: 'test-node-project/'
+          node_version: '24'
           build_tool: 'npm'
           scripts: 'build'
           exit_on_fail: 'true'
