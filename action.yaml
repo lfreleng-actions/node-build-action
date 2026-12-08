@@ -10,7 +10,7 @@ inputs:
   node_version:
     description: 'Node.js version to use for build/install'
     required: false
-    default: '22'
+    default: '24'
   build_tool:
     # yarn is Yarn classic (1.x); yarn-berry is Yarn 2 and later
     description: 'Tool used to perform the build [npm|yarn|yarn-berry|pnpm|bun]'

@@ -275,7 +275,7 @@ to prevent injection attacks.
 
 | Variable Name | Required | Default | Description                                    |
 | ------------- | -------- | ------- | ---------------------------------------------- |
-| node_version  | False    | 22      | Node.js version for build/install              |
+| node_version  | False    | 24      | Node.js version for build/install              |
 | build_tool    | False    | npm     | Build tool [npm/yarn/yarn-berry/pnpm/bun]      |
 | path_prefix   | False    | .       | Path to Node.js project code                   |
 | npm_flags     | False    |         | Flags for npm (allowlist enforced)             |
